@@ -21,3 +21,6 @@ __pycache__/
 .aider*
 
 media/
+
+# Collected static files (created by `manage.py collectstatic`)
+staticfiles/
