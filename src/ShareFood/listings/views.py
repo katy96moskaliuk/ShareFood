@@ -101,3 +101,22 @@ def listing_edit(request, pk):
     )
 
 
+@login_required
+@require_POST
+def listing_mark_given(request, pk):
+    """Owner marks the food as given away: save the date, hide the listing from others."""
+    listing = get_object_or_404(FoodListing, pk=pk, owner=request.user)
+    if listing.given_at is None:  # pressing twice keeps the first date
+        listing.given_at = timezone.now()
+        listing.save(update_fields=["given_at"])
+    return redirect("listings:my")
+
+
+@login_required
+@require_POST
+def listing_unmark_given(request, pk):
+    """Undo: the owner pressed "Given away" by mistake."""
+    listing = get_object_or_404(FoodListing, pk=pk, owner=request.user)
+    listing.given_at = None
+    listing.save(update_fields=["given_at"])
+    return redirect("listings:my")
