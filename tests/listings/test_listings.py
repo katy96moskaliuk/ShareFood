@@ -399,3 +399,19 @@ def test_my_listings_shows_counters_and_given_badge(client, django_user_model):
     content = response.content.decode()
     assert "Thank you! The food did not go to waste." in content
     assert given_url(given, undo=True) in content  # the undo form points to the right listing
+
+
+# ---------- Partial pick-up hint (#14) ----------
+
+HINT = "Not everything was picked up? Press “Edit” and change the quantity."
+
+
+@pytest.mark.django_db
+def test_hint_shown_only_for_active_listings(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_listing(ion, title="Chocolate")  # active: hint expected
+    given = make_listing(ion, title="Bread")  # given away: no hint
+    FoodListing.objects.filter(pk=given.pk).update(given_at=timezone.now())
+    client.force_login(ion)
+    content = client.get("/en/listings/my/").content.decode()
+    assert content.count(HINT) == 1
