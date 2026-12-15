@@ -13,11 +13,13 @@
 
 {% block content %}
     <div class="page-header">
-        <h2>{% trans "Your listings" %} <span class="muted">({{ listings|length }})</span></h2>
-        <div class="counters">
-            <span class="counter">{% trans "Active" %}: <strong>{{ active_count }}</strong></span>
-            <span class="counter counter--given">{% trans "Given away" %}: <strong>{{ given_count }}</strong></span>
-        </div>
+        <h2>{% trans "Your listings" %} <span class="muted">({{ total_count }})</span></h2>
+        {# Counters work as filter tabs: ?status=active / ?status=given, no parameter = all #}
+        <nav class="status-tabs" aria-label="{% trans "Filter" %}">
+            <a href="{% url 'listings:my' %}" class="status-tab{% if not status %} is-current{% endif %}"{% if not status %} aria-current="page"{% endif %}>{% trans "All" %}: <strong>{{ total_count }}</strong></a>
+            <a href="{% url 'listings:my' %}?status=active" class="status-tab{% if status == 'active' %} is-current{% endif %}"{% if status == 'active' %} aria-current="page"{% endif %}>{% trans "Active" %}: <strong>{{ active_count }}</strong></a>
+            <a href="{% url 'listings:my' %}?status=given" class="status-tab{% if status == 'given' %} is-current{% endif %}"{% if status == 'given' %} aria-current="page"{% endif %}>{% trans "Given away" %}: <strong>{{ given_count }}</strong></a>
+        </nav>
         <a href="{% url 'listings:list' %}?add=1#add" class="btn btn-primary">+ {% trans "Add listing" %}</a>
     </div>
 
@@ -76,6 +78,12 @@
                     </div>
                 </div>
             {% endfor %}
+        </div>
+    {% elif status %}
+        {# A tab with nothing in it (the owner has listings, just not of this status) #}
+        <div class="empty-state">
+            <p>{% if status == "given" %}{% trans "You have no given away listings yet." %}{% else %}{% trans "You have no active listings." %}{% endif %}</p>
+            <a href="{% url 'listings:my' %}" class="btn">{% trans "Show all" %}</a>
         </div>
     {% else %}
         <div class="empty-state">

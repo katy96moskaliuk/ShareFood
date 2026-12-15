@@ -300,20 +300,30 @@ h2 {
     color: #fff;
 }
 
-.counters {
+/* Status filter: the counters are links (tabs) */
+.status-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
-.counter {
-    padding: 6px 12px;
+.status-tab {
+    padding: 6px 14px;
     border-radius: 20px;
-    background: var(--card-bg);
     border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
     font-size: 0.85rem;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s;
 }
 
-.counter--given {
+.status-tab:hover {
+    border-color: var(--primary);
+}
+
+/* The selected tab */
+.status-tab.is-current {
     background: var(--primary-hover);
     border-color: var(--primary-hover);
     color: #fff;
