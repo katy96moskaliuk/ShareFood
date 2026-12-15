@@ -33,6 +33,9 @@ class FoodListing(models.Model):
 
     image = models.ImageField(_("photo"), upload_to="listings/")
 
+    # How to contact the owner to pick up the food (free text)
+    contact = models.TextField(_("how to contact you"), blank=True)
+
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
