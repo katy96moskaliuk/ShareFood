@@ -166,6 +166,7 @@ def test_create_listing_redirect_keeps_language(client, django_user_model, setti
         "category": "fruits",
         "expiration_date": "2026-12-31",
         "image": SimpleUploadedFile("apple.gif", TINY_GIF, content_type="image/gif"),
+        "contact": "Viber: +37300000000",
     })
     assert response.status_code == 302
     assert response.url == "/uk/"
