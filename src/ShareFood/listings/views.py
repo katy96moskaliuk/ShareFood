@@ -45,6 +45,9 @@ def listings_list(request):
     # select_related("owner"): load each listing's owner in the same query (the card shows the owner's name)
     listings = FoodListing.objects.select_related("owner").order_by("-created_at")  # pylint: disable=no-member
 
+    # Food that was already given away is not shown to anyone (only in the owner's "My listings")
+    listings = listings.filter(given_at__isnull=True)
+
     if district in dict(FoodListing.DISTRICT_CHOICES):
         listings = listings.filter(district=district)
     else:

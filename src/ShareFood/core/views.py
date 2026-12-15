@@ -5,8 +5,11 @@ from listings.models import FoodListing
 
 
 def home(request):
-    # Only count listings that are not expired yet
-    active = FoodListing.objects.filter(expiration_date__gte=timezone.localdate())
+    # Only count listings that are not expired yet and not given away
+    active = FoodListing.objects.filter(
+        expiration_date__gte=timezone.localdate(),
+        given_at__isnull=True,
+    )
 
     stats = {
         "listings": active.count(),
