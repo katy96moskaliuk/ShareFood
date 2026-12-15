@@ -36,6 +36,10 @@ class FoodListing(models.Model):
     # How to contact the owner to pick up the food (free text)
     contact = models.TextField(_("how to contact you"), blank=True)
 
+    # When the owner marked the food as given away (empty = still available).
+    # One field gives both the status and the date for future analysis.
+    given_at = models.DateTimeField(_("given away at"), null=True, blank=True)
+
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
