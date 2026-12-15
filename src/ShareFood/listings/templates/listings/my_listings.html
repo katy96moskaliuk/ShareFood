@@ -63,6 +63,7 @@
                                     {% trans "Given away" %}
                                 </button>
                             </form>
+                            <p class="given-hint">{% trans "Not everything was picked up? Press “Edit” and change the quantity." %}</p>
                         {% endif %}
                         <div class="listing-actions">
                             <a href="{% url 'listings:edit' item.pk %}" class="btn">{% trans "Edit" %}</a>
