@@ -78,7 +78,12 @@ def listings_list(request):
 @login_required
 def my_listings(request):
     listings = FoodListing.objects.filter(owner=request.user).order_by("-created_at")
-    return render(request, "listings/my_listings.html", {"listings": listings})
+    given_count = listings.filter(given_at__isnull=False).count()
+    return render(request, "listings/my_listings.html", {
+        "listings": listings,
+        "given_count": given_count,
+        "active_count": listings.count() - given_count,
+    })
 
 
 @login_required

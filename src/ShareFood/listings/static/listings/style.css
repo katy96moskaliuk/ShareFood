@@ -294,6 +294,73 @@ h2 {
     color: #c62828;
 }
 
+/* ---------- Given away ---------- */
+.status-badge.given {
+    background: #334155;
+    color: #fff;
+}
+
+.counters {
+    display: flex;
+    gap: 8px;
+}
+
+.counter {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.counter--given {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+}
+
+.given-form {
+    margin-top: 12px;
+}
+
+.btn-given {
+    width: 100%;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.given-note {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 0.85rem;
+}
+
+.given-note span {
+    color: var(--text-muted);
+}
+
+/* Looks like a link, but is a real <button> inside a POST form */
+.link-button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--primary-hover);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 32px;
+}
+
+.listing-card.given {
+    opacity: 0.85;
+}
+
 /* Expired card: faded, with a grayscale photo */
 .listing-card.expired {
     opacity: 0.7;
