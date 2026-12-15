@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShareFood\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 14:55+0000\n"
+"POT-Creation-Date: 2026-12-15 15:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -163,7 +163,8 @@ msgstr "Например: Viber +373…, почта, Telegram — как вам 
 
 #: listings/forms.py:28
 msgid "Only registered users will see it, after pressing “Pick up”."
-msgstr "Это увидят только зарегистрированные пользователи после нажатия «Забрать»."
+msgstr ""
+"Это увидят только зарегистрированные пользователи после нажатия «Забрать»."
 
 #: listings/models.py:9
 msgid "Fruits"
@@ -249,21 +250,26 @@ msgstr "фото"
 msgid "how to contact you"
 msgstr "как с вами связаться"
 
-#: listings/models.py:45
+#: listings/models.py:41
+msgid "given away at"
+msgstr "дата передачи"
+
+#: listings/models.py:49
 msgid "owner"
 msgstr "владелец"
 
-#: listings/models.py:49
+#: listings/models.py:53
 msgid "food listing"
 msgstr "объявление"
 
-#: listings/models.py:50
+#: listings/models.py:54
 msgid "food listings"
 msgstr "объявления"
 
 #: listings/templates/listings/_form_fields.html:18
 msgid "Filled in from your previous listing. Please check it is still correct."
-msgstr "Подставлено из вашего прошлого объявления. Проверьте, что контакт актуален."
+msgstr ""
+"Подставлено из вашего прошлого объявления. Проверьте, что контакт актуален."
 
 #: listings/templates/listings/index.html:4
 msgid "Listings"
@@ -274,7 +280,7 @@ msgid "Share Food"
 msgstr "Поделиться едой"
 
 #: listings/templates/listings/index.html:18
-#: listings/templates/listings/my_listings.html:17
+#: listings/templates/listings/my_listings.html:21
 msgid "Add listing"
 msgstr "Добавить объявление"
 
@@ -381,32 +387,51 @@ msgstr "Отмена"
 msgid "Your listings"
 msgstr "Ваши объявления"
 
-#: listings/templates/listings/my_listings.html:23
+#: listings/templates/listings/my_listings.html:18
+#: listings/templates/listings/my_listings.html:39
+msgid "Active"
+msgstr "Активно"
+
+#: listings/templates/listings/my_listings.html:19
+#: listings/templates/listings/my_listings.html:36
+#: listings/templates/listings/my_listings.html:63
+msgid "Given away"
+msgstr "Отдано"
+
+#: listings/templates/listings/my_listings.html:27
 #, python-format
 msgid "Delete “%(title)s”? This cannot be undone."
 msgstr "Удалить «%(title)s»? Это действие нельзя отменить."
 
-#: listings/templates/listings/my_listings.html:32
+#: listings/templates/listings/my_listings.html:39
 msgid "Expired"
 msgstr "Просрочено"
 
-#: listings/templates/listings/my_listings.html:32
-msgid "Active"
-msgstr "Активно"
+#: listings/templates/listings/my_listings.html:51
+msgid "Thank you! The food did not go to waste."
+msgstr "Спасибо! Еда не пропала."
 
-#: listings/templates/listings/my_listings.html:42
+#: listings/templates/listings/my_listings.html:52
+msgid "This listing is no longer shown to other users."
+msgstr "Это объявление больше не видят другие пользователи."
+
+#: listings/templates/listings/my_listings.html:55
+msgid "Marked by mistake — undo"
+msgstr "Отмечено по ошибке — вернуть"
+
+#: listings/templates/listings/my_listings.html:68
 msgid "Edit"
 msgstr "Изменить"
 
-#: listings/templates/listings/my_listings.html:46
+#: listings/templates/listings/my_listings.html:72
 msgid "Delete"
 msgstr "Удалить"
 
-#: listings/templates/listings/my_listings.html:55
+#: listings/templates/listings/my_listings.html:81
 msgid "You have no listings yet."
 msgstr "У вас пока нет объявлений."
 
-#: listings/templates/listings/my_listings.html:56
+#: listings/templates/listings/my_listings.html:82
 msgid "Create your first listing"
 msgstr "Создайте первое объявление"
 

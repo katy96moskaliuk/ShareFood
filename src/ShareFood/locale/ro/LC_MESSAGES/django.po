@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShareFood\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 14:55+0000\n"
+"POT-Creation-Date: 2026-12-15 15:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -248,15 +248,19 @@ msgstr "fotografie"
 msgid "how to contact you"
 msgstr "cum vă putem contacta"
 
-#: listings/models.py:45
+#: listings/models.py:41
+msgid "given away at"
+msgstr "data predării"
+
+#: listings/models.py:49
 msgid "owner"
 msgstr "proprietar"
 
-#: listings/models.py:49
+#: listings/models.py:53
 msgid "food listing"
 msgstr "anunț"
 
-#: listings/models.py:50
+#: listings/models.py:54
 msgid "food listings"
 msgstr "anunțuri"
 
@@ -273,7 +277,7 @@ msgid "Share Food"
 msgstr "Împarte mâncarea"
 
 #: listings/templates/listings/index.html:18
-#: listings/templates/listings/my_listings.html:17
+#: listings/templates/listings/my_listings.html:21
 msgid "Add listing"
 msgstr "Adaugă anunț"
 
@@ -380,32 +384,51 @@ msgstr "Anulează"
 msgid "Your listings"
 msgstr "Anunțurile tale"
 
-#: listings/templates/listings/my_listings.html:23
+#: listings/templates/listings/my_listings.html:18
+#: listings/templates/listings/my_listings.html:39
+msgid "Active"
+msgstr "Activ"
+
+#: listings/templates/listings/my_listings.html:19
+#: listings/templates/listings/my_listings.html:36
+#: listings/templates/listings/my_listings.html:63
+msgid "Given away"
+msgstr "Oferit"
+
+#: listings/templates/listings/my_listings.html:27
 #, python-format
 msgid "Delete “%(title)s”? This cannot be undone."
 msgstr "Ștergi „%(title)s”? Acțiunea nu poate fi anulată."
 
-#: listings/templates/listings/my_listings.html:32
+#: listings/templates/listings/my_listings.html:39
 msgid "Expired"
 msgstr "Expirat"
 
-#: listings/templates/listings/my_listings.html:32
-msgid "Active"
-msgstr "Activ"
+#: listings/templates/listings/my_listings.html:51
+msgid "Thank you! The food did not go to waste."
+msgstr "Mulțumim! Mâncarea nu s-a irosit."
 
-#: listings/templates/listings/my_listings.html:42
+#: listings/templates/listings/my_listings.html:52
+msgid "This listing is no longer shown to other users."
+msgstr "Acest anunț nu mai este afișat altor utilizatori."
+
+#: listings/templates/listings/my_listings.html:55
+msgid "Marked by mistake — undo"
+msgstr "Marcat din greșeală — anulează"
+
+#: listings/templates/listings/my_listings.html:68
 msgid "Edit"
 msgstr "Editează"
 
-#: listings/templates/listings/my_listings.html:46
+#: listings/templates/listings/my_listings.html:72
 msgid "Delete"
 msgstr "Șterge"
 
-#: listings/templates/listings/my_listings.html:55
+#: listings/templates/listings/my_listings.html:81
 msgid "You have no listings yet."
 msgstr "Încă nu ai anunțuri."
 
-#: listings/templates/listings/my_listings.html:56
+#: listings/templates/listings/my_listings.html:82
 msgid "Create your first listing"
 msgstr "Creează primul tău anunț"
 

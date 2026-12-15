@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShareFood\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 14:55+0000\n"
+"POT-Creation-Date: 2026-12-15 15:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -249,21 +249,27 @@ msgstr "фото"
 msgid "how to contact you"
 msgstr "як з вами зв'язатися"
 
-#: listings/models.py:45
+#: listings/models.py:41
+msgid "given away at"
+msgstr "дата передачі"
+
+#: listings/models.py:49
 msgid "owner"
 msgstr "власник"
 
-#: listings/models.py:49
+#: listings/models.py:53
 msgid "food listing"
 msgstr "оголошення"
 
-#: listings/models.py:50
+#: listings/models.py:54
 msgid "food listings"
 msgstr "оголошення"
 
 #: listings/templates/listings/_form_fields.html:18
 msgid "Filled in from your previous listing. Please check it is still correct."
-msgstr "Підставлено з вашого попереднього оголошення. Перевірте, що контакт актуальний."
+msgstr ""
+"Підставлено з вашого попереднього оголошення. Перевірте, що контакт "
+"актуальний."
 
 #: listings/templates/listings/index.html:4
 msgid "Listings"
@@ -274,7 +280,7 @@ msgid "Share Food"
 msgstr "Поділитися їжею"
 
 #: listings/templates/listings/index.html:18
-#: listings/templates/listings/my_listings.html:17
+#: listings/templates/listings/my_listings.html:21
 msgid "Add listing"
 msgstr "Додати оголошення"
 
@@ -381,32 +387,51 @@ msgstr "Скасувати"
 msgid "Your listings"
 msgstr "Ваші оголошення"
 
-#: listings/templates/listings/my_listings.html:23
+#: listings/templates/listings/my_listings.html:18
+#: listings/templates/listings/my_listings.html:39
+msgid "Active"
+msgstr "Активне"
+
+#: listings/templates/listings/my_listings.html:19
+#: listings/templates/listings/my_listings.html:36
+#: listings/templates/listings/my_listings.html:63
+msgid "Given away"
+msgstr "Віддано"
+
+#: listings/templates/listings/my_listings.html:27
 #, python-format
 msgid "Delete “%(title)s”? This cannot be undone."
 msgstr "Видалити «%(title)s»? Цю дію неможливо скасувати."
 
-#: listings/templates/listings/my_listings.html:32
+#: listings/templates/listings/my_listings.html:39
 msgid "Expired"
 msgstr "Прострочено"
 
-#: listings/templates/listings/my_listings.html:32
-msgid "Active"
-msgstr "Активне"
+#: listings/templates/listings/my_listings.html:51
+msgid "Thank you! The food did not go to waste."
+msgstr "Дякуємо! Їжа не пропала."
 
-#: listings/templates/listings/my_listings.html:42
+#: listings/templates/listings/my_listings.html:52
+msgid "This listing is no longer shown to other users."
+msgstr "Це оголошення більше не бачать інші користувачі."
+
+#: listings/templates/listings/my_listings.html:55
+msgid "Marked by mistake — undo"
+msgstr "Позначено помилково — повернути"
+
+#: listings/templates/listings/my_listings.html:68
 msgid "Edit"
 msgstr "Змінити"
 
-#: listings/templates/listings/my_listings.html:46
+#: listings/templates/listings/my_listings.html:72
 msgid "Delete"
 msgstr "Видалити"
 
-#: listings/templates/listings/my_listings.html:55
+#: listings/templates/listings/my_listings.html:81
 msgid "You have no listings yet."
 msgstr "У вас поки немає оголошень."
 
-#: listings/templates/listings/my_listings.html:56
+#: listings/templates/listings/my_listings.html:82
 msgid "Create your first listing"
 msgstr "Створіть перше оголошення"
 
