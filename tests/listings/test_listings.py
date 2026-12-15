@@ -287,3 +287,115 @@ def test_contact_html_is_escaped(client, django_user_model):
     assert "<script>alert(1)</script>" not in content  # shown as text, never executed
     assert "&lt;script&gt;" in content
     assert "<br>second line" in content  # line breaks are kept
+
+
+# ---------- Given away (#13) ----------
+
+def given_url(listing, undo=False):
+    # explicit language, so the result does not depend on earlier tests
+    return f"/en/listings/{listing.pk}/given/" + ("undo/" if undo else "")
+
+
+def reload(listing):
+    return FoodListing.objects.get(pk=listing.pk)
+
+
+@pytest.mark.django_db
+def test_owner_can_mark_listing_as_given(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(ion)
+    response = client.post(given_url(listing))
+    assert response.status_code == 302
+    assert response.url == "/en/listings/my/"
+    assert reload(listing).given_at is not None
+
+
+@pytest.mark.django_db
+def test_marking_twice_keeps_the_first_date(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(ion)
+    client.post(given_url(listing))
+    first = reload(listing).given_at
+    client.post(given_url(listing))
+    assert reload(listing).given_at == first
+
+
+@pytest.mark.django_db
+def test_owner_can_undo_given(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(ion)
+    client.post(given_url(listing))
+    response = client.post(given_url(listing, undo=True))
+    assert response.status_code == 302
+    assert reload(listing).given_at is None
+
+
+@pytest.mark.django_db
+def test_other_user_cannot_mark_or_undo(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    anna = django_user_model.objects.create_user(username="anna", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(anna)
+    assert client.post(given_url(listing)).status_code == 404
+    assert reload(listing).given_at is None
+    FoodListing.objects.filter(pk=listing.pk).update(given_at=timezone.now())
+    assert client.post(given_url(listing, undo=True)).status_code == 404
+    assert reload(listing).given_at is not None
+
+
+@pytest.mark.django_db
+def test_guest_cannot_mark_given(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    response = client.post(given_url(listing))
+    assert response.status_code == 302
+    assert response.url.startswith("/en/accounts/login/")
+    assert reload(listing).given_at is None
+
+
+@pytest.mark.django_db
+def test_mark_given_requires_post(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(ion)
+    assert client.get(given_url(listing)).status_code == 405
+    assert client.get(given_url(listing, undo=True)).status_code == 405
+    assert reload(listing).given_at is None
+
+
+@pytest.mark.django_db
+def test_given_listing_is_hidden_from_public_list(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_listing(ion, title="Still here")
+    given = make_listing(ion, title="Already given")
+    FoodListing.objects.filter(pk=given.pk).update(given_at=timezone.now())
+    listings = client.get("/en/listings/?show_expired=1").context["listings"]
+    titles = [item.title for item in listings]
+    assert titles == ["Still here"]
+
+
+@pytest.mark.django_db
+def test_home_stats_ignore_given_listings(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_listing(ion)
+    given = make_listing(ion)
+    FoodListing.objects.filter(pk=given.pk).update(given_at=timezone.now())
+    assert client.get("/en/").context["stats"]["listings"] == 1
+
+
+@pytest.mark.django_db
+def test_my_listings_shows_counters_and_given_badge(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_listing(ion, title="Apples")
+    given = make_listing(ion, title="Bread")
+    FoodListing.objects.filter(pk=given.pk).update(given_at=timezone.now())
+    client.force_login(ion)
+    response = client.get("/en/listings/my/")
+    assert response.context["active_count"] == 1
+    assert response.context["given_count"] == 1
+    content = response.content.decode()
+    assert "Thank you! The food did not go to waste." in content
+    assert given_url(given, undo=True) in content  # the undo form points to the right listing
