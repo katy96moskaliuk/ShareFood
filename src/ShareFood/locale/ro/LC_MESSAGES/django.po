@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShareFood\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 13:34+0000\n"
+"POT-Creation-Date: 2026-12-15 14:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -156,6 +156,14 @@ msgstr ""
 msgid "Account required"
 msgstr "Necesită cont"
 
+#: listings/forms.py:24
+msgid "For example: Viber +373…, email, Telegram — whatever suits you"
+msgstr "De exemplu: Viber +373…, email, Telegram — cum vă este comod"
+
+#: listings/forms.py:28
+msgid "Only registered users will see it, after pressing “Pick up”."
+msgstr "Doar utilizatorii înregistrați vor vedea asta, după ce apasă „Ridică”."
+
 #: listings/models.py:9
 msgid "Fruits"
 msgstr "Fructe"
@@ -236,17 +244,25 @@ msgstr "creat la"
 msgid "photo"
 msgstr "fotografie"
 
-#: listings/models.py:42
+#: listings/models.py:37
+msgid "how to contact you"
+msgstr "cum vă putem contacta"
+
+#: listings/models.py:45
 msgid "owner"
 msgstr "proprietar"
 
-#: listings/models.py:46
+#: listings/models.py:49
 msgid "food listing"
 msgstr "anunț"
 
-#: listings/models.py:47
+#: listings/models.py:50
 msgid "food listings"
 msgstr "anunțuri"
+
+#: listings/templates/listings/_form_fields.html:18
+msgid "Filled in from your previous listing. Please check it is still correct."
+msgstr "Completat din anunțul dvs. anterior. Verificați dacă este încă corect."
 
 #: listings/templates/listings/index.html:4
 msgid "Listings"
@@ -314,11 +330,36 @@ msgstr "Resetează"
 msgid "Expires:"
 msgstr "Expiră:"
 
-#: listings/templates/listings/index.html:97
+#: listings/templates/listings/index.html:100
+msgid "This is your listing"
+msgstr "Acesta este anunțul dvs."
+
+#: listings/templates/listings/index.html:103
+msgid "Pick up"
+msgstr "Ridică"
+
+#: listings/templates/listings/index.html:105
+#, python-format
+msgid "How to contact %(name)s"
+msgstr "Cum să contactați pe %(name)s"
+
+#: listings/templates/listings/index.html:107
+msgid "Arrange the time and place directly with the owner."
+msgstr "Stabiliți ora și locul direct cu proprietarul."
+
+#: listings/templates/listings/index.html:111
+msgid "The owner has not added a contact yet."
+msgstr "Proprietarul nu a adăugat încă un contact."
+
+#: listings/templates/listings/index.html:119
+msgid "Log in to pick up"
+msgstr "Autentificați-vă pentru a ridica"
+
+#: listings/templates/listings/index.html:125
 msgid "Nothing matches these filters."
 msgstr "Nimic nu corespunde acestor filtre."
 
-#: listings/templates/listings/index.html:97
+#: listings/templates/listings/index.html:125
 msgid "No listings available yet."
 msgstr "Încă nu există anunțuri."
 
@@ -368,18 +409,18 @@ msgstr "Încă nu ai anunțuri."
 msgid "Create your first listing"
 msgstr "Creează primul tău anunț"
 
-#: settings/__init__.py:121
+#: settings/__init__.py:123
 msgid "English"
 msgstr "Engleză"
 
-#: settings/__init__.py:122
+#: settings/__init__.py:124
 msgid "Russian"
 msgstr "Rusă"
 
-#: settings/__init__.py:123
+#: settings/__init__.py:125
 msgid "Romanian"
 msgstr "Română"
 
-#: settings/__init__.py:124
+#: settings/__init__.py:126
 msgid "Ukrainian"
 msgstr "Ucraineană"

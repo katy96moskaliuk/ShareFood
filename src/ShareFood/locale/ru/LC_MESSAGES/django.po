@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShareFood\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 13:34+0000\n"
+"POT-Creation-Date: 2026-12-15 14:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -157,6 +157,14 @@ msgstr ""
 msgid "Account required"
 msgstr "Только с аккаунтом"
 
+#: listings/forms.py:24
+msgid "For example: Viber +373…, email, Telegram — whatever suits you"
+msgstr "Например: Viber +373…, почта, Telegram — как вам удобно"
+
+#: listings/forms.py:28
+msgid "Only registered users will see it, after pressing “Pick up”."
+msgstr "Это увидят только зарегистрированные пользователи после нажатия «Забрать»."
+
 #: listings/models.py:9
 msgid "Fruits"
 msgstr "Фрукты"
@@ -237,17 +245,25 @@ msgstr "создано"
 msgid "photo"
 msgstr "фото"
 
-#: listings/models.py:42
+#: listings/models.py:37
+msgid "how to contact you"
+msgstr "как с вами связаться"
+
+#: listings/models.py:45
 msgid "owner"
 msgstr "владелец"
 
-#: listings/models.py:46
+#: listings/models.py:49
 msgid "food listing"
 msgstr "объявление"
 
-#: listings/models.py:47
+#: listings/models.py:50
 msgid "food listings"
 msgstr "объявления"
+
+#: listings/templates/listings/_form_fields.html:18
+msgid "Filled in from your previous listing. Please check it is still correct."
+msgstr "Подставлено из вашего прошлого объявления. Проверьте, что контакт актуален."
 
 #: listings/templates/listings/index.html:4
 msgid "Listings"
@@ -315,11 +331,36 @@ msgstr "Сбросить"
 msgid "Expires:"
 msgstr "Годен до:"
 
-#: listings/templates/listings/index.html:97
+#: listings/templates/listings/index.html:100
+msgid "This is your listing"
+msgstr "Это ваше объявление"
+
+#: listings/templates/listings/index.html:103
+msgid "Pick up"
+msgstr "Забрать"
+
+#: listings/templates/listings/index.html:105
+#, python-format
+msgid "How to contact %(name)s"
+msgstr "Как связаться с %(name)s"
+
+#: listings/templates/listings/index.html:107
+msgid "Arrange the time and place directly with the owner."
+msgstr "Договоритесь о времени и месте напрямую с владельцем."
+
+#: listings/templates/listings/index.html:111
+msgid "The owner has not added a contact yet."
+msgstr "Владелец пока не указал контакт."
+
+#: listings/templates/listings/index.html:119
+msgid "Log in to pick up"
+msgstr "Войдите, чтобы забрать"
+
+#: listings/templates/listings/index.html:125
 msgid "Nothing matches these filters."
 msgstr "По этим фильтрам ничего не найдено."
 
-#: listings/templates/listings/index.html:97
+#: listings/templates/listings/index.html:125
 msgid "No listings available yet."
 msgstr "Пока нет объявлений."
 
@@ -369,18 +410,18 @@ msgstr "У вас пока нет объявлений."
 msgid "Create your first listing"
 msgstr "Создайте первое объявление"
 
-#: settings/__init__.py:121
+#: settings/__init__.py:123
 msgid "English"
 msgstr "Английский"
 
-#: settings/__init__.py:122
+#: settings/__init__.py:124
 msgid "Russian"
 msgstr "Русский"
 
-#: settings/__init__.py:123
+#: settings/__init__.py:125
 msgid "Romanian"
 msgstr "Румынский"
 
-#: settings/__init__.py:124
+#: settings/__init__.py:126
 msgid "Ukrainian"
 msgstr "Украинский"
