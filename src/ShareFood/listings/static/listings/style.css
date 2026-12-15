@@ -306,6 +306,22 @@ h2 {
     color: #c62828;
 }
 
+/* Grey hint under a field (Django help_text) */
+.field-help {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Green note when the contact was filled in from the previous listing */
+.field-prefilled {
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background: #e8f5e9;
+    color: #1b5e20;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
 .form-errors {
     margin-bottom: 16px;
     padding: 10px 14px;

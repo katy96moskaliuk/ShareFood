@@ -7,6 +7,18 @@ from .forms import FoodListingForm
 from .models import FoodListing
 
 
+def get_last_contact(user):
+    """Contact from the user's most recent listing that has one, or ''."""
+    last = (
+        FoodListing.objects  # pylint: disable=no-member
+        .filter(owner=user)
+        .exclude(contact="")
+        .order_by("-created_at")
+        .first()
+    )
+    return last.contact if last else ""
+
+
 def listings_list(request):
     if request.method == "POST":
         if not request.user.is_authenticated:
@@ -19,7 +31,11 @@ def listings_list(request):
             listing.save()
             return redirect("home")
     else:
-        form = FoodListingForm()
+        # Prefill the contact from the user's previous listing, so they only need to check it
+        initial = {}
+        if request.user.is_authenticated:
+            initial["contact"] = get_last_contact(request.user)
+        form = FoodListingForm(initial=initial)
 
     # Read filters from the query string and ignore unknown values
     district = request.GET.get("district", "")
@@ -51,6 +67,7 @@ def listings_list(request):
         "current_category": category,
         "show_expired": show_expired,
         "has_filters": bool(district or category or show_expired),
+        "contact_prefilled": bool(form.initial.get("contact")),
     })
 
 

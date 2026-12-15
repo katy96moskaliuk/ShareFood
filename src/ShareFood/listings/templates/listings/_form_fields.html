@@ -1,4 +1,5 @@
 {# Shared form fields: used by the "add" and "edit" pages #}
+{% load i18n %}
 {% if form.non_field_errors %}
     <div class="form-errors">
         {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
@@ -7,9 +8,15 @@
 
 <div class="form-grid">
     {% for field in form %}
-        <div class="field{% if field.name == 'title' or field.name == 'description' or field.name == 'image' %} span-2{% endif %}{% if field.errors %} has-error{% endif %}">
+        <div class="field{% if field.name == 'title' or field.name == 'description' or field.name == 'image' or field.name == 'contact' %} span-2{% endif %}{% if field.errors %} has-error{% endif %}">
             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
             {{ field }}
+            {% if field.help_text %}
+                <small class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>
+            {% endif %}
+            {% if field.name == "contact" and contact_prefilled %}
+                <small class="field-prefilled">✓ {% trans "Filled in from your previous listing. Please check it is still correct." %}</small>
+            {% endif %}
             {% if field.errors %}
                 <ul class="field-error">
                     {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
