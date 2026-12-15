@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShareFood\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:36+0000\n"
+"POT-Creation-Date: 2026-12-15 15:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -416,19 +416,23 @@ msgstr "Acest anunț nu mai este afișat altor utilizatori."
 msgid "Marked by mistake — undo"
 msgstr "Marcat din greșeală — anulează"
 
-#: listings/templates/listings/my_listings.html:68
+#: listings/templates/listings/my_listings.html:66
+msgid "Not everything was picked up? Press “Edit” and change the quantity."
+msgstr "Nu s-a ridicat tot? Apăsați „Editează” și modificați cantitatea."
+
+#: listings/templates/listings/my_listings.html:69
 msgid "Edit"
 msgstr "Editează"
 
-#: listings/templates/listings/my_listings.html:72
+#: listings/templates/listings/my_listings.html:73
 msgid "Delete"
 msgstr "Șterge"
 
-#: listings/templates/listings/my_listings.html:81
+#: listings/templates/listings/my_listings.html:82
 msgid "You have no listings yet."
 msgstr "Încă nu ai anunțuri."
 
-#: listings/templates/listings/my_listings.html:82
+#: listings/templates/listings/my_listings.html:83
 msgid "Create your first listing"
 msgstr "Creează primul tău anunț"
 
