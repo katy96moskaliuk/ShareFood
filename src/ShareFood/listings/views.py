@@ -77,12 +77,27 @@ def listings_list(request):
 
 @login_required
 def my_listings(request):
-    listings = FoodListing.objects.filter(owner=request.user).order_by("-created_at")
-    given_count = listings.filter(given_at__isnull=False).count()
+    all_listings = FoodListing.objects.filter(owner=request.user).order_by("-created_at")
+    total_count = all_listings.count()
+    given_count = all_listings.filter(given_at__isnull=False).count()
+
+    # Tab chosen by the owner: ?status=active or ?status=given (anything else = all)
+    status = request.GET.get("status", "")
+    if status == "active":
+        listings = all_listings.filter(given_at__isnull=True)
+    elif status == "given":
+        listings = all_listings.filter(given_at__isnull=False)
+    else:
+        status = ""
+        listings = all_listings
+
     return render(request, "listings/my_listings.html", {
         "listings": listings,
+        "status": status,
+        # Counters always show totals, whatever tab is selected
+        "total_count": total_count,
         "given_count": given_count,
-        "active_count": listings.count() - given_count,
+        "active_count": total_count - given_count,
     })
 
 
