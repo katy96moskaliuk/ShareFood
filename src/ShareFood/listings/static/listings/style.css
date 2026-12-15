@@ -181,6 +181,72 @@ h2 {
     padding-top: 10px;
 }
 
+/* ---------- Pick up (contact of the owner) ---------- */
+.pickup {
+    margin-top: 12px;
+}
+
+/* Full-width button: <summary> for logged-in users, <a> for guests */
+.btn-pickup {
+    width: 100%;
+    gap: 8px;
+    min-height: 44px;
+    list-style: none;          /* hide the default ▶ marker of <summary> */
+}
+
+.btn-pickup::-webkit-details-marker {
+    display: none;             /* same, for Safari */
+}
+
+.btn-pickup--guest {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+/* Opened: the button stays on top, the contact appears below it */
+.pickup-details[open] .btn-pickup {
+    border-radius: 8px 8px 0 0;
+}
+
+.pickup-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 2px solid var(--primary);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: var(--accent-badge);
+}
+
+.pickup-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary-hover);
+}
+
+.pickup-text {
+    margin: 0;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;   /* long emails / links do not break the card */
+}
+
+.pickup-contact small,
+.pickup-note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.pickup-note {
+    text-align: center;
+    padding: 10px;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+}
+
 /* Card body wrapper (used on "My listings") */
 .listing-card-body {
     display: flex;

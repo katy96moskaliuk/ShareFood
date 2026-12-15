@@ -42,7 +42,8 @@ def listings_list(request):
     category = request.GET.get("category", "")
     show_expired = bool(request.GET.get("show_expired"))
 
-    listings = FoodListing.objects.all().order_by("-created_at")  # pylint: disable=no-member
+    # select_related("owner"): load each listing's owner in the same query (the card shows the owner's name)
+    listings = FoodListing.objects.select_related("owner").order_by("-created_at")  # pylint: disable=no-member
 
     if district in dict(FoodListing.DISTRICT_CHOICES):
         listings = listings.filter(district=district)

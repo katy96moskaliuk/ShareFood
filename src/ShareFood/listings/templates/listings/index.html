@@ -92,6 +92,34 @@
                 <div class="listing-footer">
                     ⏳ {% trans "Expires:" %} {{ item.expiration_date }}
                 </div>
+
+                {# Pick up: the contact is sent to the browser ONLY for logged-in users #}
+                <div class="pickup">
+                    {% if user.is_authenticated %}
+                        {% if item.owner_id == user.id %}
+                            <p class="pickup-note">{% trans "This is your listing" %}</p>
+                        {% elif item.contact %}
+                            <details class="pickup-details">
+                                <summary class="btn btn-primary btn-pickup">{% trans "Pick up" %}</summary>
+                                <div class="pickup-contact">
+                                    <span class="pickup-label">{% blocktranslate with name=item.owner.username %}How to contact {{ name }}{% endblocktranslate %}</span>
+                                    <p class="pickup-text">{{ item.contact|linebreaksbr }}</p>
+                                    <small>{% trans "Arrange the time and place directly with the owner." %}</small>
+                                </div>
+                            </details>
+                        {% else %}
+                            <p class="pickup-note">{% trans "The owner has not added a contact yet." %}</p>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-pickup btn-pickup--guest">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                            </svg>
+                            {% trans "Log in to pick up" %}
+                        </a>
+                    {% endif %}
+                </div>
             </div>
         {% empty %}
             <p>{% if has_filters %}{% trans "Nothing matches these filters." %}{% else %}{% trans "No listings available yet." %}{% endif %}</p>
