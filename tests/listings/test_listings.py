@@ -415,3 +415,82 @@ def test_hint_shown_only_for_active_listings(client, django_user_model):
     client.force_login(ion)
     content = client.get("/en/listings/my/").content.decode()
     assert content.count(HINT) == 1
+
+
+# ---------- My listings: status tabs (#15) ----------
+
+MY_URL = "/en/listings/my/"  # explicit language: texts below are checked in English
+
+
+def make_my_listings(owner):
+    """Two active listings and one given away."""
+    make_listing(owner, title="Apples")
+    make_listing(owner, title="Rice")
+    given = make_listing(owner, title="Pasta")
+    FoodListing.objects.filter(pk=given.pk).update(given_at=timezone.now())
+
+
+def titles(response):
+    return sorted(item.title for item in response.context["listings"])
+
+
+@pytest.mark.django_db
+def test_each_tab_shows_the_right_listings(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_my_listings(ion)
+    client.force_login(ion)
+    assert titles(client.get(MY_URL)) == ["Apples", "Pasta", "Rice"]
+    assert titles(client.get(MY_URL + "?status=active")) == ["Apples", "Rice"]
+    assert titles(client.get(MY_URL + "?status=given")) == ["Pasta"]
+
+
+@pytest.mark.django_db
+def test_counters_stay_the_same_on_every_tab(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_my_listings(ion)
+    client.force_login(ion)
+    for query in ["", "?status=active", "?status=given"]:
+        ctx = client.get(MY_URL + query).context
+        assert (ctx["total_count"], ctx["active_count"], ctx["given_count"]) == (3, 2, 1)
+
+
+@pytest.mark.django_db
+def test_unknown_status_shows_all(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_my_listings(ion)
+    client.force_login(ion)
+    response = client.get(MY_URL + "?status=abc")
+    assert response.context["status"] == ""
+    assert titles(response) == ["Apples", "Pasta", "Rice"]
+
+
+@pytest.mark.django_db
+def test_current_tab_is_highlighted(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_my_listings(ion)
+    client.force_login(ion)
+    content = client.get(MY_URL + "?status=given").content.decode()
+    assert f'href="{MY_URL}?status=given" class="status-tab is-current" aria-current="page"' in content
+    assert content.count("is-current") == 1
+
+
+@pytest.mark.django_db
+def test_empty_tab_shows_message(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_listing(ion, title="Apples")  # only an active listing, nothing given away
+    client.force_login(ion)
+    content = client.get(MY_URL + "?status=given").content.decode()
+    assert "You have no given away listings yet." in content
+    assert "Show all" in content
+    assert "You have no listings yet." not in content  # that text is only for owners with no listings at all
+
+
+@pytest.mark.django_db
+def test_tabs_count_only_own_listings(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    anna = django_user_model.objects.create_user(username="anna", password="StrongPass12345")
+    make_my_listings(anna)  # someone else's listings must not be counted
+    make_listing(ion, title="Bread")
+    client.force_login(ion)
+    ctx = client.get(MY_URL).context
+    assert (ctx["total_count"], ctx["active_count"], ctx["given_count"]) == (1, 1, 0)
