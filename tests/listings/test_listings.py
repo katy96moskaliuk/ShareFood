@@ -494,3 +494,42 @@ def test_tabs_count_only_own_listings(client, django_user_model):
     client.force_login(ion)
     ctx = client.get(MY_URL).context
     assert (ctx["total_count"], ctx["active_count"], ctx["given_count"]) == (1, 1, 0)
+
+
+# ---------- Stay on the same tab after "Given away" / undo ----------
+
+@pytest.mark.django_db
+def test_mark_given_returns_to_the_same_tab(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(ion)
+    response = client.post(given_url(listing), {"status": "active"})
+    assert response.url == "/en/listings/my/?status=active"
+
+
+@pytest.mark.django_db
+def test_undo_returns_to_the_same_tab(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    FoodListing.objects.filter(pk=listing.pk).update(given_at=timezone.now())
+    client.force_login(ion)
+    response = client.post(given_url(listing, undo=True), {"status": "given"})
+    assert response.url == "/en/listings/my/?status=given"
+
+
+@pytest.mark.django_db
+def test_unknown_tab_in_form_returns_to_all(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    listing = make_listing(ion)
+    client.force_login(ion)
+    response = client.post(given_url(listing), {"status": "https://evil.example"})
+    assert response.url == "/en/listings/my/"
+
+
+@pytest.mark.django_db
+def test_forms_send_the_current_tab(client, django_user_model):
+    ion = django_user_model.objects.create_user(username="ion", password="StrongPass12345")
+    make_listing(ion)
+    client.force_login(ion)
+    content = client.get(MY_URL + "?status=active").content.decode()
+    assert '<input type="hidden" name="status" value="active">' in content

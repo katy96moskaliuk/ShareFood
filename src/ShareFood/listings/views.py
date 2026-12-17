@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 from django.utils import timezone
 
@@ -124,6 +125,15 @@ def listing_edit(request, pk):
     )
 
 
+def redirect_to_my_listings(request):
+    """Back to "My listings" on the tab the owner was on (sent by the form as `status`)."""
+    url = reverse("listings:my")
+    status = request.POST.get("status", "")
+    if status in ("active", "given"):  # only known values; anything else = "All"
+        url += f"?status={status}"
+    return redirect(url)
+
+
 @login_required
 @require_POST
 def listing_mark_given(request, pk):
@@ -132,7 +142,7 @@ def listing_mark_given(request, pk):
     if listing.given_at is None:  # pressing twice keeps the first date
         listing.given_at = timezone.now()
         listing.save(update_fields=["given_at"])
-    return redirect("listings:my")
+    return redirect_to_my_listings(request)
 
 
 @login_required
@@ -142,4 +152,4 @@ def listing_unmark_given(request, pk):
     listing = get_object_or_404(FoodListing, pk=pk, owner=request.user)
     listing.given_at = None
     listing.save(update_fields=["given_at"])
-    return redirect("listings:my")
+    return redirect_to_my_listings(request)

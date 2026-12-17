@@ -54,12 +54,15 @@
                                 <span>{% trans "This listing is no longer shown to other users." %}</span>
                                 <form action="{% url 'listings:given_undo' item.pk %}" method="post">
                                     {% csrf_token %}
+                                    <input type="hidden" name="status" value="{{ status }}">
                                     <button type="submit" class="link-button">{% trans "Marked by mistake — undo" %}</button>
                                 </form>
                             </div>
                         {% else %}
                             <form action="{% url 'listings:given' item.pk %}" method="post" class="given-form">
                                 {% csrf_token %}
+                                {# Remember the current tab, so the owner stays on it after pressing #}
+                                <input type="hidden" name="status" value="{{ status }}">
                                 <button type="submit" class="btn btn-primary btn-given">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
                                     {% trans "Given away" %}
